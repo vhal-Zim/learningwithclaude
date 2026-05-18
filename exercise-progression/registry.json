@@ -1,0 +1,26 @@
+{
+  "contractVersion": "1.0.0",
+  "workspaceRoot": "/home/vhalzim/learningwithclaude",
+  "stateDirectory": "exercise-progression",
+  "currentExercise": {
+    "id": null,
+    "pattern": null,
+    "category": null,
+    "level": null,
+    "status": "none",
+    "path": null,
+    "startedAt": null,
+    "updatedAt": null
+  },
+  "summary": {
+    "totalExercises": 21,
+    "generated": 0,
+    "inProgress": 0,
+    "paused": 0,
+    "completed": 0,
+    "reviewed": 0
+  },
+  "completedExercises": [],
+  "pausedExercises": [],
+  "lastReview": null
+}

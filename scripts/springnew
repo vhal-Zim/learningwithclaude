@@ -1,0 +1,81 @@
+#!/usr/bin/env sh
+
+GROUP_ID="com.example"
+DEPENDENCIES="web,data-jpa,postgresql,lombok"
+JAVA_VERSION="17"
+
+fail() {
+  echo "Error: $1" >&2
+
+  if [ -n "$2" ]; then
+    echo "" >&2
+    echo "Recommendation:" >&2
+    echo "$2" >&2
+  fi
+
+  exit 1
+}
+
+check_spring_cli() {
+  if ! command -v spring >/dev/null 2>&1; then
+    fail "Spring CLI is not installed or is not available in the current PATH." \
+"Install Spring CLI using SDKMAN:
+
+  curl -s \"https://get.sdkman.io\" | bash
+  source \"\$HOME/.sdkman/bin/sdkman-init.sh\"
+  sdk install springboot
+
+Then verify the installation with:
+
+  spring --version"
+  fi
+}
+
+check_spring_cli
+
+printf "Project name: "
+IFS= read -r project_name
+
+if [ -z "$project_name" ]; then
+  fail "Project name is required."
+fi
+
+artifact_id=$(printf "%s" "$project_name" \
+  | tr '[:upper:]' '[:lower:]' \
+  | sed 's/ /-/g' \
+  | sed 's/[^a-z0-9-]//g' \
+  | sed 's/--*/-/g' \
+  | sed 's/^-//;s/-$//')
+
+package_suffix=$(printf "%s" "$artifact_id" | sed 's/[^a-z0-9]//g')
+
+if [ -z "$artifact_id" ]; then
+  fail "Invalid project name."
+fi
+
+if [ -d "$artifact_id" ]; then
+  fail "Directory '$artifact_id' already exists."
+fi
+
+echo "Creating Spring Boot project: $artifact_id"
+
+spring init \
+  --dependencies="$DEPENDENCIES" \
+  --build=maven \
+  --java-version="$JAVA_VERSION" \
+  --group-id="$GROUP_ID" \
+  --artifact-id="$artifact_id" \
+  --name="$artifact_id" \
+  --package-name="$GROUP_ID.$package_suffix" \
+  "$artifact_id"
+
+if [ $? -ne 0 ]; then
+  fail "Spring project creation failed." \
+"Check your internet connection, Spring CLI installation, and the parameters used by spring init."
+fi
+
+cd "$artifact_id" || fail "Project was created, but the script could not enter the directory '$artifact_id'."
+
+echo "Project created successfully."
+echo "Run it with:"
+echo "./mvnw spring-boot:run"

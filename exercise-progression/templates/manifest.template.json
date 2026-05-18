@@ -1,0 +1,40 @@
+{
+  "contractVersion": "1.0.0",
+  "id": "{{pattern}}-{{level}}-001",
+  "pattern": "{{pattern}}",
+  "patternName": "{{patternName}}",
+  "category": "{{category}}",
+  "level": "{{level}}",
+  "status": "generated",
+  "title": "{{title}}",
+  "objective": "{{objective}}",
+  "rules": {
+    "initialCodeMustNotUseTargetPattern": true,
+    "userMustRefactorCode": true,
+    "agentMustNotSolveExerciseAutomatically": true,
+    "agentCanProvideHints": true,
+    "agentCanReviewCode": true,
+    "agentCanGenerateTests": true
+  },
+  "springProject": {
+    "expectedRoot": "{{workspaceRoot}}",
+    "sourceRoot": "src/main/java",
+    "testRoot": "src/test/java"
+  },
+  "exerciseState": {
+    "path": "exercise-progression/{{pattern}}/{{level}}",
+    "briefPath": "exercise-progression/{{pattern}}/{{level}}/exercise-brief.md",
+    "logPath": "exercise-progression/{{pattern}}/{{level}}/exercise-log.md",
+    "rubricPath": "exercise-progression/{{pattern}}/{{level}}/evaluation-rubric.json",
+    "reviewReportPath": "exercise-progression/{{pattern}}/{{level}}/review-report.json"
+  },
+  "generatedFiles": [],
+  "modifiedFiles": [],
+  "forbiddenInitialImplementations": [
+    "{{patternName}}"
+  ],
+  "expectedRefactorSignals": [],
+  "createdAt": "{{createdAt}}",
+  "updatedAt": "{{updatedAt}}"
+}
+

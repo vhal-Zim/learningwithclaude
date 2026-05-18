@@ -1,0 +1,72 @@
+{
+  "contractVersion": "1.0.0",
+  "language": "java",
+  "framework": "spring-boot",
+  "buildTool": "maven",
+  "javaVersion": "17",
+  "totalExercises": 21,
+  "patterns": [
+    {
+      "id": "singleton",
+      "name": "Singleton",
+      "category": "creational",
+      "levels": ["easy", "medium", "hard"]
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "category": "creational",
+      "levels": ["easy", "medium", "hard"]
+    },
+    {
+      "id": "factory",
+      "name": "Factory",
+      "category": "creational",
+      "levels": ["easy", "medium", "hard"]
+    },
+    {
+      "id": "facade",
+      "name": "Facade",
+      "category": "structural",
+      "levels": ["easy", "medium", "hard"]
+    },
+    {
+      "id": "adapter",
+      "name": "Adapter",
+      "category": "structural",
+      "levels": ["easy", "medium", "hard"]
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy",
+      "category": "behavioral",
+      "levels": ["easy", "medium", "hard"]
+    },
+    {
+      "id": "observer",
+      "name": "Observer",
+      "category": "behavioral",
+      "levels": ["easy", "medium", "hard"]
+    }
+  ],
+  "validCategories": [
+    "creational",
+    "structural",
+    "behavioral"
+  ],
+  "validLevels": [
+    "easy",
+    "medium",
+    "hard"
+  ],
+  "validStatuses": [
+    "none",
+    "generated",
+    "in_progress",
+    "paused",
+    "reviewed",
+    "completed",
+    "abandoned",
+    "failed"
+  ]
+}
