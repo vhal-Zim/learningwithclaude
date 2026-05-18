@@ -32,7 +32,7 @@ When invoked, this skill must:
 5. Inspect the current Java code.
 6. Check whether the target pattern is being applied.
 7. Check whether behavior appears preserved.
-8. Run tests if appropriate and safe (`./mvnw test` if available).
+8. Run tests if appropriate and safe (`cd workspace && ./mvnw test`).
 9. Generate or update `review-report.json`.
 10. Append a short review entry to `exercise-log.md`.
 11. Update `registry.json` status to `reviewed`.

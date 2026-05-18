@@ -29,8 +29,8 @@ When invoked, this skill must:
 2. Identify the current exercise.
 3. Read `manifest.json`.
 4. Read `evaluation-rubric.json`.
-5. Inspect the Java code.
-6. Run tests if appropriate and safe (`./mvnw test` if available).
+5. Inspect the Java code inside `workspace/`.
+6. Run tests if appropriate and safe (`cd workspace && ./mvnw test`).
 7. Evaluate the implementation against the rubric.
 8. Generate or update `review-report.json`.
 9. Append a final entry to `exercise-log.md`.

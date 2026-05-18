@@ -50,17 +50,17 @@ exercise-progression/
 
 ## Spring Boot project detection
 
-A valid Spring Boot exercise project should usually contain:
+Java source code lives in a dedicated subdirectory called `workspace/`. A valid Spring Boot project should contain:
 
 ```text
-pom.xml
-src/main/java
-src/test/java
+workspace/pom.xml
+workspace/src/main/java
+workspace/src/test/java
 ```
 
-If these files or folders are missing, explain that the workspace state can still be initialized, but Java exercises cannot be generated into the Spring project until the project exists.
+If these are missing, explain that workspace state can still be initialized, but Java exercises cannot be generated until the Spring Boot project exists inside `workspace/`.
 
-If the user needs to create the project, recommend using the existing `springnew` script in the `scripts/` directory.
+If the user needs to create the project, recommend running `scripts/springnew` and entering `workspace` as the project name.
 
 ## State rules
 

@@ -26,6 +26,14 @@ The canonical workspace root is:
 $HOME/learningwithclaude
 ```
 
+The canonical Spring Boot project directory is:
+
+```text
+workspace
+```
+
+All Java source code and tests live inside `workspace/`. Never generate Java files outside of it.
+
 The canonical state directory is:
 
 ```text
@@ -189,8 +197,8 @@ When finishing an exercise:
 1. Read the current exercise from `registry.json`.
 2. Read `manifest.json`.
 3. Read `evaluation-rubric.json`.
-4. Inspect the Java code.
-5. Run tests if safe and available.
+4. Inspect the Java code inside `workspace/`.
+5. Run tests if safe and available: `cd workspace && ./mvnw test`
 6. Generate or update `review-report.json`.
 7. Append a final entry to `exercise-log.md`.
 8. Update `registry.json`.

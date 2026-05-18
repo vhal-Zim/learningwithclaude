@@ -62,8 +62,8 @@ When invoked, this skill must:
    - `exercise-brief.md`
    - `exercise-log.md`
    - `evaluation-rubric.json`
-6. Generate intentionally imperfect Spring Boot code inside the project.
-7. Add tests only if they help define expected behavior without solving the pattern.
+6. Generate intentionally imperfect Spring Boot code inside `workspace/src/main/java`.
+7. Add tests inside `workspace/src/test/java` only if they help define expected behavior without solving the pattern.
 8. Update `registry.json`.
 9. Append an `exercise_generated` event to `events.ndjson`.
 
@@ -224,9 +224,9 @@ Use this structure:
     "agentCanGenerateTests": true
   },
   "springProject": {
-    "expectedRoot": "$HOME/learningwithclaude",
-    "sourceRoot": "src/main/java",
-    "testRoot": "src/test/java"
+    "expectedRoot": "$HOME/learningwithclaude/workspace",
+    "sourceRoot": "workspace/src/main/java",
+    "testRoot": "workspace/src/test/java"
   },
   "exerciseState": {
     "path": "exercise-progression/<pattern>/<level>",

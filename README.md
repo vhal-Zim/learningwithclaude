@@ -49,15 +49,15 @@ cd learningwithclaude
 
 ### 2. Create the Spring Boot project (first time only)
 
-This workspace doubles as the Spring Boot root. Run the interactive script:
+Java source code lives in a dedicated `workspace/` subdirectory. Run the interactive script:
 
 ```bash
 scripts/springnew
 ```
 
-Enter `learningwithclaude` as the project name when prompted. This generates `pom.xml` and `src/` inside the workspace root.
+Enter **`workspace`** as the project name when prompted. This creates `workspace/pom.xml` and `workspace/src/`.
 
-> If you already have a Spring Boot project, copy `pom.xml` and `src/` into the root and skip this step.
+> If you already have a Spring Boot project, move it into `workspace/` and skip this step.
 
 ### 3. Open Claude Code
 
@@ -150,10 +150,8 @@ scripts/validate-exercise-state.sh
 ```
 learningwithclaude/
   CLAUDE.md                        — Claude Code instructions (read automatically)
-  pom.xml                          — Spring Boot project root (create with springnew)
-  src/
-    main/java/                     — your Java source code
-    test/java/                     — your tests
+  README.md
+  .gitignore
   .claude/
     skills/
       exercise-bootstrap/SKILL.md
@@ -161,6 +159,12 @@ learningwithclaude/
       exercise-pause/SKILL.md
       exercise-review/SKILL.md
       exercise-finish/SKILL.md
+  workspace/                       — Spring Boot project (create with scripts/springnew)
+    pom.xml
+    mvnw
+    src/
+      main/java/                   — your Java source code
+      test/java/                   — your tests
   exercise-progression/
     registry.json                  — current exercise state
     curriculum.json                — pattern and level definitions

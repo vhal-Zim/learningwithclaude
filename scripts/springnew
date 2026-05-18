@@ -33,8 +33,9 @@ Then verify the installation with:
 
 check_spring_cli
 
-printf "Project name: "
+printf "Project name [workspace]: "
 IFS= read -r project_name
+project_name="${project_name:-workspace}"
 
 if [ -z "$project_name" ]; then
   fail "Project name is required."
@@ -74,8 +75,6 @@ if [ $? -ne 0 ]; then
 "Check your internet connection, Spring CLI installation, and the parameters used by spring init."
 fi
 
-cd "$artifact_id" || fail "Project was created, but the script could not enter the directory '$artifact_id'."
-
-echo "Project created successfully."
+echo "Project created successfully at: ./${artifact_id}"
 echo "Run it with:"
-echo "./mvnw spring-boot:run"
+echo "  cd ${artifact_id} && ./mvnw spring-boot:run"
