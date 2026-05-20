@@ -30,13 +30,40 @@ When invoked, this skill must:
 3. Read `manifest.json`.
 4. Read `evaluation-rubric.json`.
 5. Inspect the Java code inside `workspace/`.
-6. Run tests if appropriate and safe (`cd workspace && ./mvnw test`).
+6. Run tests if appropriate and safe (see Java version instructions below).
 7. Evaluate the implementation against the rubric.
 8. Generate or update `review-report.json`.
 9. Append a final entry to `exercise-log.md`.
 10. Update `registry.json`.
 11. Append an `exercise_completed` or `state_validation_failed` event to `events.ndjson`.
 12. If available, run `scripts/render-exercise-report.sh` to display the final report.
+
+## Running tests
+
+The Spring Boot project requires Java 17. The system default may be Java 11.
+Always set `JAVA_HOME` explicitly before running Maven:
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
+cd workspace && ./mvnw test
+```
+
+To run only the exercise-specific tests and avoid unrelated failures (e.g. missing database config):
+
+```bash
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
+cd workspace && ./mvnw test -Dtest=<TestClassName>
+```
+
+If the above path does not exist, check available Java installations with:
+
+```bash
+update-alternatives --list java
+```
+
+Document in the report if tests could not be run and why.
 
 ## Completion criteria
 
