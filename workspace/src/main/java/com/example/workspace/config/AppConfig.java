@@ -5,16 +5,17 @@ package com.example.workspace.config;
  */
 public class AppConfig {
 
-    private static AppConfig instance;
+
     private final String appName;
     private final int maxConnections;
     private final int timeoutSeconds;
 
+    private static class AppConfigHolder {
+        private static final AppConfig INSTANCE = new AppConfig();
+    }
+
     public static AppConfig getInstance(){
-        if (instance == null){
-            instance = new AppConfig();
-        }
-        return instance;
+        return AppConfigHolder.INSTANCE;
     }
 
     /** Creates a new configuration with default values. */

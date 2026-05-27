@@ -3,24 +3,24 @@
   "workspaceRoot": "/home/vhalzim/learningwithclaude",
   "stateDirectory": "exercise-progression",
   "currentExercise": {
-    "id": "singleton-easy-001",
-    "pattern": "singleton",
+    "id": "builder-easy-001",
+    "pattern": "builder",
     "category": "creational",
     "level": "easy",
     "status": "completed",
-    "path": "exercise-progression/singleton/easy",
-    "startedAt": "2026-05-19T00:00:00Z",
-    "updatedAt": "2026-05-20T00:01:00Z"
+    "path": "exercise-progression/builder/easy",
+    "startedAt": "2026-05-27T00:00:00Z",
+    "updatedAt": "2026-05-27T00:00:00Z"
   },
   "summary": {
     "totalExercises": 21,
-    "generated": 1,
+    "generated": 4,
     "inProgress": 0,
     "paused": 0,
-    "completed": 1,
+    "completed": 4,
     "reviewed": 0
   },
-  "completedExercises": ["singleton-easy-001"],
+  "completedExercises": ["singleton-easy-001", "singleton-medium-001", "singleton-hard-001", "builder-easy-001"],
   "pausedExercises": [],
-  "lastReview": "2026-05-20T00:01:00Z"
+  "lastReview": "2026-05-27T00:00:00Z"
 }
